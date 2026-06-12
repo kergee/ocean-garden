@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>如果地球是一座花园</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Loading veil -->
+  <div id="loader">
+    <div class="loader-orb"></div>
+    <div class="loader-text">正在播种世界…</div>
+  </div>
+
+  <!-- Top header card -->
+  <header class="hud-top">
+    <div class="title-card">
+      <h1>如果地球是一座花园</h1>
+      <p class="subtitle">
+        <span id="stat-species">0</span> 种植物 · 真实坐标 ·
+        <span id="stat-visible">0</span> 可见
+      </p>
+    </div>
+    <button id="btn-settings" class="gear" title="设置" aria-label="设置">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4m9.4-2c0-.5 0-1-.1-1.5l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2.6-1.5L15.9 2H8.1l-.4 2.6a7.7 7.7 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a8 8 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.6h7.8l.4-2.6a7.7 7.7 0 0 0 2.6-1.5l2.3 1 2-3.4-2-1.5c.1-.5.1-1 .1-1.5"/></svg>
+    </button>
+  </header>
+
+  <!-- Settings popover -->
+  <div id="settings-pop" class="popover hidden">
+    <div class="pop-row"><span>画质</span>
+      <select id="opt-quality">
+        <option value="high">高</option>
+        <option value="medium" selected>中</option>
+        <option value="low">低</option>
+      </select>
+    </div>
+    <div class="pop-row"><span>大气辉光</span><label class="switch"><input type="checkbox" id="opt-atmos" checked><i></i></label></div>
+    <div class="pop-row"><span>星空</span><label class="switch"><input type="checkbox" id="opt-stars" checked><i></i></label></div>
+    <div class="pop-row"><span>云层</span><label class="switch"><input type="checkbox" id="opt-clouds"><i></i></label></div>
+    <a class="pop-link" href="./ocean.html">🌊 切换到「海底花园」</a>
+    <div class="pop-about">用 Three.js 复刻 · 拖拽旋转 · 滚轮缩放 · 悬停查看植物</div>
+  </div>
+
+  <!-- Hover tooltip -->
+  <div id="tooltip" class="tooltip hidden">
+    <div class="tt-name"></div>
+    <div class="tt-latin"></div>
+    <div class="tt-desc"></div>
+    <div class="tt-meta"><span class="tt-alt"></span><span class="tt-region"></span><span class="tt-climate"></span></div>
+  </div>
+
+  <!-- Bottom control bar -->
+  <div class="hud-bottom">
+    <div class="ctrl-row">
+      <div class="seg" id="seg-region">
+        <button data-region="全球" class="active">全球</button>
+        <button data-region="亚洲">亚洲</button>
+        <button data-region="欧洲">欧洲</button>
+        <button data-region="非洲">非洲</button>
+        <button data-region="北美">北美</button>
+        <button data-region="南美">南美</button>
+        <button data-region="澳洲">澳洲</button>
+      </div>
+      <label class="field">类型
+        <select id="sel-type">
+          <option value="全部">全部</option>
+          <option value="乔木">乔木</option>
+          <option value="灌木">灌木</option>
+          <option value="花卉">花卉</option>
+          <option value="藤本">藤本</option>
+          <option value="草本">草本</option>
+        </select>
+      </label>
+      <label class="field">气候
+        <select id="sel-climate">
+          <option value="全部">全部</option>
+          <option value="热带">热带</option>
+          <option value="亚热带">亚热带</option>
+          <option value="温带">温带</option>
+          <option value="寒带">寒带</option>
+          <option value="高山">高山</option>
+          <option value="干旱">干旱</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="chk-rotate" checked> 旋转</label>
+    </div>
+    <div class="ctrl-row">
+      <label class="field slider">大小
+        <input type="range" id="rng-size" min="0.4" max="2.4" step="0.05" value="1.0">
+        <span id="val-size">1.0</span>
+      </label>
+      <label class="field slider">海拔
+        <input type="range" id="rng-alt" min="0" max="6000" step="100" value="6000">
+        <span id="val-alt">全部</span>
+      </label>
+      <div class="weather" id="weather">
+        <span class="wlabel">天气</span>
+        <button data-w="雨">雨</button>
+        <button data-w="雪">雪</button>
+        <button data-w="风">风</button>
+        <button data-w="沙">沙</button>
+        <button data-w="随机" class="rand">随机</button>
+      </div>
+      <label class="check"><input type="checkbox" id="chk-realtime"> 实时</label>
+      <label class="check"><input type="checkbox" id="chk-aurora" checked> 极光</label>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>潜入海底花园</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="ocean">
+  <canvas id="scene"></canvas>
+
+  <div id="loader">
+    <div class="loader-orb ocean-orb"></div>
+    <div class="loader-text">正在潜入海底…</div>
+  </div>
+
+  <!-- Top header card -->
+  <header class="hud-top">
+    <div class="title-card">
+      <h1>潜入海底花园</h1>
+      <p class="subtitle">
+        <span id="stat-species">0</span> 种 · 海洋生物 <span id="stat-marine">0</span> ·
+        珊瑚 <span id="stat-coral">0</span> · 花卉 <span id="stat-flower">0</span>
+      </p>
+    </div>
+    <button id="btn-settings" class="gear" title="设置" aria-label="设置">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4m9.4-2c0-.5 0-1-.1-1.5l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2.6-1.5L15.9 2H8.1l-.4 2.6a7.7 7.7 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a8 8 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.6h7.8l.4-2.6a7.7 7.7 0 0 0 2.6-1.5l2.3 1 2-3.4-2-1.5c.1-.5.1-1 .1-1.5"/></svg>
+    </button>
+  </header>
+
+  <!-- Settings popover -->
+  <div id="settings-pop" class="popover hidden">
+    <div class="pop-row"><span>画质</span>
+      <select id="opt-quality">
+        <option value="high">高</option>
+        <option value="medium" selected>中</option>
+        <option value="low">低</option>
+      </select>
+    </div>
+    <div class="pop-row"><span>水光辉晕</span><label class="switch"><input type="checkbox" id="opt-atmos" checked><i></i></label></div>
+    <div class="pop-row"><span>星空</span><label class="switch"><input type="checkbox" id="opt-stars" checked><i></i></label></div>
+    <a class="pop-link" href="./index.html">🌍 切换到「地球花园」</a>
+    <div class="pop-about">用 Three.js 复刻 · 拖拽旋转 · 滚轮缩放 · 悬停查看海洋生物</div>
+  </div>
+
+  <!-- Hover tooltip -->
+  <div id="tooltip" class="tooltip hidden">
+    <div class="tt-name"></div>
+    <div class="tt-latin"></div>
+    <div class="tt-desc"></div>
+    <div class="tt-meta"><span class="tt-alt"></span><span class="tt-region"></span><span class="tt-climate"></span></div>
+  </div>
+
+  <!-- Bottom control bar -->
+  <div class="hud-bottom">
+    <div class="ctrl-row">
+      <div class="seg" id="seg-region">
+        <button data-region="全球" class="active">全球</button>
+        <button data-region="欧洲">欧洲</button>
+        <button data-region="非洲">非洲</button>
+        <button data-region="大西洋">大西洋</button>
+        <button data-region="北美洲">北美洲</button>
+        <button data-region="南美洲">南美洲</button>
+        <button data-region="亚洲">亚洲</button>
+        <button data-region="澳洲">澳洲</button>
+        <button data-region="澳洲II">澳洲II</button>
+      </div>
+      <label class="check"><input type="checkbox" id="chk-current" checked> 洋流</label>
+      <label class="check"><input type="checkbox" id="chk-aurora" checked> 极光</label>
+      <label class="check"><input type="checkbox" id="chk-rotate" checked> 旋转</label>
+      <label class="field slider">速度
+        <input type="range" id="rng-speed" min="0" max="3" step="0.1" value="1.0">
+      </label>
+    </div>
+    <div class="ctrl-row">
+      <div class="seg" id="seg-category">
+        <button data-cat="花卉">🌸 花卉</button>
+        <button data-cat="珊瑚">🪸 珊瑚</button>
+        <button data-cat="海洋">🐠 海洋</button>
+        <button data-cat="全部" class="active">🌐 全部</button>
+      </div>
+      <label class="check"><input type="checkbox" id="chk-season"> 四季花期</label>
+      <label class="check"><input type="checkbox" id="chk-realtime"> 实时天气</label>
+      <label class="check"><input type="checkbox" id="chk-fish" checked> 鱼类游动</label>
+      <label class="field slider">大小
+        <input type="range" id="rng-size" min="0.4" max="2.4" step="0.05" value="1.0">
+      </label>
+    </div>
+  </div>
+
+  <script type="module" src="./ocean.js"></script>
+</body>
+</html>
